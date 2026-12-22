@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Pitch Pop!</title>
+  <meta name="description" content="A neon ear-training game: hear a note, hit the matching orb.">
+  <meta name="theme-color" content="#07031a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Pitch Pop">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="stage"></canvas>
+
+  <!-- In-game HUD -->
+  <div id="hud" class="hidden">
+    <button id="pauseBtn" class="round-btn" aria-label="Pause">&#10074;&#10074;</button>
+    <div id="progress" aria-label="Notes caught"></div>
+    <div id="score">0</div>
+  </div>
+
+  <!-- Title -->
+  <section id="title" class="screen">
+    <h1 class="logo" aria-label="Pitch Pop!">
+      <span class="l1">PITCH</span>
+      <span class="l2">POP</span>
+    </h1>
+    <p class="tagline">HEAR IT &middot; HIT IT</p>
+    <button id="playBtn" class="big-btn">Play</button>
+    <button id="settingsBtn" class="soft-btn">Settings</button>
+  </section>
+
+  <!-- Level map -->
+  <section id="levels" class="screen hidden">
+    <header class="bar">
+      <button class="round-btn" data-go="title" aria-label="Back">&#8592;</button>
+      <h2>Choose a level</h2>
+      <span class="total-stars" id="totalStars"></span>
+    </header>
+    <div id="levelList" class="scroll"></div>
+  </section>
+
+  <!-- Level intro -->
+  <section id="intro" class="screen hidden">
+    <div class="card">
+      <div class="world-name" id="introWorld"></div>
+      <h2 id="introTitle"></h2>
+      <p id="introText"></p>
+      <div id="introNotes" class="chips"></div>
+      <p class="hint" id="introHint">Tap an orb to hear it.</p>
+      <div class="row">
+        <button id="meetBtn" class="soft-btn">Hear the notes</button>
+        <button id="goBtn" class="big-btn">Go!</button>
+      </div>
+      <button class="link-btn" data-go="levels">Back to levels</button>
+    </div>
+  </section>
+
+  <!-- Pause -->
+  <section id="pause" class="screen dim hidden">
+    <div class="card">
+      <h2>Paused</h2>
+      <button id="resumeBtn" class="big-btn">Resume</button>
+      <button id="restartBtn" class="soft-btn">Restart</button>
+      <button id="quitBtn" class="link-btn">Back to levels</button>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section id="results" class="screen dim hidden">
+    <div class="card">
+      <h2 id="resultTitle">CLEARED</h2>
+      <div class="stars" id="resultStars"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div>
+      <div class="result-score"><span id="resultScore">0</span> points</div>
+      <div class="result-best" id="resultBest"></div>
+      <div id="songNotes" class="chips small"></div>
+      <button id="songBtn" class="soft-btn">Play my track</button>
+      <div class="row">
+        <button id="againBtn" class="soft-btn">Again</button>
+        <button id="nextBtn" class="big-btn">Next</button>
+      </div>
+      <button class="link-btn" data-go="levels">Back to levels</button>
+    </div>
+  </section>
+
+  <!-- Settings -->
+  <section id="settings" class="screen hidden">
+    <div class="card">
+      <h2>Settings</h2>
+      <div class="setting">
+        <span>Orb labels</span>
+        <div class="toggle" id="labelToggle">
+          <button data-labels="solfa">Do Re Mi</button>
+          <button data-labels="numbers">1 2 3</button>
+        </div>
+      </div>
+      <div class="setting">
+        <label for="musicVol">Music volume</label>
+        <input type="range" id="musicVol" min="0" max="1" step="0.05">
+      </div>
+      <p class="about">Pitch Pop! trains <b>relative pitch</b>. Every game starts in a new key, so you learn how notes sound <i>compared with each other</i>: Do is always home.</p>
+      <button id="resetBtn" class="link-btn danger">Reset progress</button>
+      <button class="big-btn" data-go="title">Done</button>
+    </div>
+  </section>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
