@@ -47,6 +47,7 @@ The tools (ephemerides, armillarySphere, solfa, churchill, pitchPop) live togeth
     app.js                # Screens, localStorage save, settings
     tests.js              # node pitchPop/tests.js (pure functions)
     smoke.js              # node pitchPop/smoke.js: headless play-through of every level (stubbed canvas/audio)
+    sw.js                 # Network first (same reason as churchill): mixed cached module versions break loading
   /next-tool/             # Future tools follow either pattern
 ```
 
