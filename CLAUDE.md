@@ -4,7 +4,7 @@
 A GitHub Pages site hosting independent progressive web apps (tools/calculators). Each tool is self-contained in its own subdirectory. The home page links to them.
 
 ### Repo structure: monorepo today, possibly per-tool repos later
-The tools (ephemerides, armillarySphere, solfa, churchill) live together for one reason: a single GH Pages deploy. They are otherwise independent — different stacks, different dependencies, different audiences. If any single tool grows external interest (forks, issues, contributors) or the tools stop sharing structural conventions, splitting into per-tool repos deployed as GH Pages project pages is worth revisiting; public URLs (`tomsdavis.github.io/<tool>/`) stay the same under either layout, so the migration is mechanical rather than user-facing. Until then the monorepo wins on simplicity.
+The tools (ephemerides, armillarySphere, solfa, churchill, pitchPop) live together for one reason: a single GH Pages deploy. They are otherwise independent — different stacks, different dependencies, different audiences. If any single tool grows external interest (forks, issues, contributors) or the tools stop sharing structural conventions, splitting into per-tool repos deployed as GH Pages project pages is worth revisiting; public URLs (`tomsdavis.github.io/<tool>/`) stay the same under either layout, so the migration is mechanical rather than user-facing. Until then the monorepo wins on simplicity.
 
 ## Tech Stack & Constraints
 - **Vanilla HTML + CSS + JavaScript** is the default — no frameworks, no build tools, no npm
@@ -40,6 +40,13 @@ The tools (ephemerides, armillarySphere, solfa, churchill) live together for one
                           # Tests: node churchill/tests.js (or deno run --allow-read).
                           # sw.js is network first on purpose (cache-first mixed versions
                           # after an update and the app would not start); keep it so.
+  /pitchPop/              # Ear-training game (relative pitch), vanilla, source = deploy
+    music.js              # Pure: notes, chords, melody/spawn pickers, scoring, LEVELS
+    audio.js              # Web Audio synths (no sample files) + half-bar lookahead sequencer
+    game.js               # Canvas scene (neon/synthwave), orbs, beacon, input, play loop
+    app.js                # Screens, localStorage save, settings
+    tests.js              # node pitchPop/tests.js (pure functions)
+    smoke.js              # node pitchPop/smoke.js: headless play-through of every level (stubbed canvas/audio)
   /next-tool/             # Future tools follow either pattern
 ```
 

@@ -1,0 +1,15 @@
+{
+  "name": "Pitch Pop!",
+  "short_name": "Pitch Pop",
+  "description": "Hear a note, hit the matching orb: a relative-pitch ear-training game.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07031a",
+  "theme_color": "#07031a",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
