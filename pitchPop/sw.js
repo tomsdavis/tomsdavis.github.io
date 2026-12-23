@@ -2,7 +2,7 @@
 // one another, so they must all come from the same version: serving cached
 // copies first, or letting the browser's HTTP cache (GitHub Pages allows
 // 10 minutes) answer, can mix old and new files and stop the app loading.
-const CACHE_NAME = 'pitchpop-v3';
+const CACHE_NAME = 'pitchpop-v4';
 const ASSETS = [
   './',
   './index.html',
@@ -28,7 +28,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      Promise.all(keys.filter((k) => k.startsWith('pitchpop-') && k !== CACHE_NAME).map((k) => caches.delete(k))))
   );
   self.clients.claim();
 });
