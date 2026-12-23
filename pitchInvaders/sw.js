@@ -2,7 +2,7 @@
 // one another, so they must all come from the same version: serving cached
 // copies first, or letting the browser's HTTP cache (GitHub Pages allows
 // 10 minutes) answer, can mix old and new files and stop the app loading.
-const CACHE_NAME = 'pitchinvaders-v3';
+const CACHE_NAME = 'pitchinvaders-v4';
 const ASSETS = [
   './',
   './index.html',

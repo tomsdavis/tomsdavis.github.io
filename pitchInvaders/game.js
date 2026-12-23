@@ -197,10 +197,10 @@ export function createGame({
   const killAlien = (a, last) => {
     const p = alienPos(a);
     const color = noteColor(a.deg);
-    S.beams.push({ x0: S.shipX, y0: L.shipY - 18, x1: p.x, y1: p.y, color, t: 0, w: 9 });
+    S.shipX = S.shipTo = p.x; // already there, bar the last pixel or so of its dash
+    S.beams.push({ ship: true, replay: true, y0: L.shipY - 18, x1: p.x, y1: p.y, color, t: 0, w: 9 });
     explode(ALIENS[a.sp][0], p.x, p.y, p.sz, color);
     a.dead = true;
-    S.shipTo = p.x;
     if (!calm) S.shake = Math.max(S.shake, last ? 0.5 : 0.22);
     if (S.boss) S.boss.hit = 0.35;
   };
@@ -214,6 +214,9 @@ export function createGame({
       const s = t + n.at * beatSec;
       const last = i === tune.notes.length - 1;
       audio.boom(s, last && (final || !S.boss));
+      // Hold still while the last shot fades, then dash under the next target.
+      const prev = i ? t + tune.notes[i - 1].at * beatSec : t - 1;
+      at(Math.max(prev + 0.08, s - 0.18), () => { S.shipTo = alienPos(S.aliens[i]).x; });
       at(s, () => killAlien(S.aliens[i], last));
     });
     at(t + tune.notes.at(-1).at * beatSec, () => {
@@ -302,7 +305,7 @@ export function createGame({
     audio.laser(now);
     const p = alienPos(a);
     const color = noteColor(a.deg);
-    S.beams.push({ x0: pad.x + pad.w / 2, y0: L.shipY - 18, x1: p.x, y1: p.y, color, t: 0, w: 5 });
+    S.beams.push({ ship: true, y0: L.shipY - 18, x1: p.x, y1: p.y, color, t: 0, w: 5 });
     S.rings.push({ x: p.x, y: p.y, r: p.sz * 0.5, color, t: 0 });
     sparks(p.x, p.y, color, 10);
     a.cracked = true;
@@ -323,8 +326,7 @@ export function createGame({
     const now = audio.now() + 0.004;
     audio.glitch(now, tonic + pad.deg);
     const p = alienPos(a);
-    const x0 = pad.x + pad.w / 2;
-    S.beams.push({ x0, y0: L.shipY - 18, x1: p.x, y1: p.y + p.sz * 0.6, color: RED, t: 0, w: 3 });
+    S.beams.push({ ship: true, y0: L.shipY - 18, x1: p.x, y1: p.y + p.sz * 0.6, color: RED, t: 0, w: 3 });
     S.beams.push({ x0: p.x, y0: p.y + p.sz * 0.6, x1: p.x + (p.x > W / 2 ? 160 : -160), y1: p.y + 220, color: RED, t: 0, w: 2 });
     sparks(p.x, p.y + p.sz * 0.6, RED, 8);
     float(p.x, p.y + p.sz + 16, missMessage(pad.deg, a.deg), '#ffd0d8', 20);
@@ -462,7 +464,7 @@ export function createGame({
     S.enterT += dt;
     S.shown += (Math.min(S.dist, 1) - S.shown) * near(7);
     S.sway += (SWAY[S.beat % SWAY.length] - S.sway) * near(12);
-    S.shipX += (S.shipTo - S.shipX) * near(16);
+    S.shipX += (S.shipTo - S.shipX) * near(S.sec.kind === 'drop' ? 30 : 16);
     if (S.fly) S.fly += dt * (1 + S.fly * 6);
     S.pulse = Math.max(0, S.pulse - dt * 3);
     S.aliens.forEach((a) => {
@@ -743,7 +745,7 @@ export function createGame({
       [[b.w * 2.6, rgba(b.color, 0.35 * k)], [b.w, rgba(b.color, k)], [b.w * 0.4, `rgba(255,255,255,${k})`]].forEach(([w, c]) => {
         ctx.strokeStyle = c;
         ctx.lineWidth = w * (0.4 + 0.6 * k);
-        ctx.beginPath(); ctx.moveTo(b.x0, b.y0); ctx.lineTo(b.x1, b.y1); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(b.ship ? S.shipX : b.x0, b.y0); ctx.lineTo(b.x1, b.y1); ctx.stroke();
       });
     });
     S.rings.forEach((r) => {
@@ -930,7 +932,7 @@ export function createGame({
     get paused() { return S.paused; },
     get done() { return S.over; },
     // What a test player can see and hear.
-    get view() { return { open: S.open, idx: S.idx, tune: S.tune, pads: L.pads, bar: L.bar, dist: S.dist, shields: S.shields, wave: S.wave, sec: S.sec.kind }; },
+    get view() { return { open: S.open, idx: S.idx, tune: S.tune, pads: L.pads, bar: L.bar, dist: S.dist, shields: S.shields, wave: S.wave, sec: S.sec.kind, shipX: S.shipX, gunY: L.shipY - 18, beams: S.beams }; },
     destroy() {
       cancelAnimationFrame(raf);
       if (seq) seq.stop();

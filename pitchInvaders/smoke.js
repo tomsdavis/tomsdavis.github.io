@@ -52,6 +52,8 @@ const step = () => {
 
 const problems = [];
 let checks = 0;
+let shots = 0;
+let jump = 0;
 const play = (level, name, { skill, every = 21, limit = 900, pauseAt = 900 }) => {
   listeners = {};
   intervals.length = 0;
@@ -60,9 +62,22 @@ const play = (level, name, { skill, every = 21, limit = 900, pauseAt = 900 }) =>
   let hunting = { idx: -1, since: 0 };
   let frame = 0;
   let off = 0;
+  let stray = 0;
+  let lastX = 0;
+  const seen = new Set();
   for (; frame < 60 * limit && !result; frame++) {
     step();
     const v = g.view;
+    // Every shot leaves the ship; replay shots go straight up from under the target.
+    v.beams.forEach((b) => {
+      if (b.y0 === v.gunY && !b.ship) stray++;
+      if (!b.replay || seen.has(b)) return;
+      seen.add(b);
+      shots++;
+      if (Math.abs(b.x1 - v.shipX) > 2) stray++;
+      jump = Math.max(jump, Math.abs(b.x1 - lastX)); // the ship must be there already, not leap
+    });
+    lastX = v.shipX;
     if (!v.open || v.sec !== 'play') hunting = { idx: -1, since: now };
     else if (v.idx !== hunting.idx) hunting = { idx: v.idx, since: now };
     // Within about a beat of moving to a note, the chord must contain it.
@@ -84,6 +99,7 @@ const play = (level, name, { skill, every = 21, limit = 900, pauseAt = 900 }) =>
     }
   }
   g.destroy();
+  if (stray) problems.push(`${name}: ${stray} shots not from the ship`);
   if (off) problems.push(`${name}: ${off} hunts over a chord without the note`);
   if (!result) problems.push(`${name}: never finished`);
   return { ...result, secs: Math.round(frame / 60) };
@@ -103,6 +119,7 @@ LEVELS.forEach((level, i) => {
 });
 const endless = !part || part === 'endless' ? play(ENDLESS, 'endless', { skill: 0.85, limit: 1800 }) : null;
 if (endless) console.log(`Endless: reached wave ${endless.wave + 1}, ${endless.score}pts, ${endless.secs}s`);
-console.log(`${checks} chord checks`);
+console.log(`${checks} chord checks, ${shots} replay shots, ship at most ${jump.toFixed(1)}px off target`);
+if (jump > 12) problems.push('ship leapt to its target in a replay');
 console.log(problems.length ? `\n${problems.length} PROBLEM(S)\n${problems.join('\n')}` : '\nPlays through cleanly');
 process.exitCode = problems.length ? 1 : 0;
