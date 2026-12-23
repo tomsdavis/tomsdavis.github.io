@@ -7,7 +7,8 @@ import { base, build, files, prerendered, version } from '$service-worker';
 
 const sw = self as unknown as ServiceWorkerGlobalScope;
 
-const CACHE = `solfa2-cache-${version}`;
+const CACHE_PREFIX = 'solfa2-cache-';
+const CACHE = `${CACHE_PREFIX}${version}`;
 const ASSETS = [...build, ...files, ...prerendered];
 const NAVIGATION_FALLBACK = `${base}/`;
 
@@ -25,7 +26,7 @@ sw.addEventListener('activate', (event) => {
 	event.waitUntil(
 		(async () => {
 			const keys = await caches.keys();
-			await Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)));
+			await Promise.all(keys.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE).map((k) => caches.delete(k)));
 			await sw.clients.claim();
 		})()
 	);
