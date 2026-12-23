@@ -2,7 +2,7 @@
 // one another, so they must all come from the same version: serving cached
 // copies first, or letting the browser's HTTP cache (GitHub Pages allows
 // 10 minutes) answer, can mix old and new files and stop the app loading.
-const CACHE_NAME = 'pitchpop-v4';
+const CACHE_NAME = 'pitchpop-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -13,7 +13,8 @@ const ASSETS = [
   './music.js',
   './manifest.json',
   './icon.svg',
-  './icon-180.png',
+  './apple-touch-icon.png',
+  './icon-192.png',
   './icon-512.png',
 ];
 
