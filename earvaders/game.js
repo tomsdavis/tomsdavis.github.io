@@ -104,7 +104,7 @@ export function createGame({
   const makeFleet = () => {
     const cols = Math.min(6, Math.floor((W - 30) / 54));
     const gap = Math.min((W - 30) / cols, 70);
-    return Array.from({ length: cols * 3 }, (_, i) => {
+    return Array.from({ length: cols * (H < 740 ? 2 : 3) }, (_, i) => {
       const row = Math.floor(i / cols);
       const col = i % cols;
       return { x: W / 2 + (col - (cols - 1) / 2) * gap, y: L.top + 26 + row * 50, sp: (row + world) % ALIENS.length, deg: [12, 9, 7, 5, 4, 2, 0][(row * 2 + (col % 2)) % 7], gone: 0 };

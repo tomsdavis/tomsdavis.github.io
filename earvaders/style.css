@@ -160,9 +160,9 @@ button {
 
 .tagline {
   margin: 4px 0 22px;
-  font-size: 0.95rem;
+  font-size: min(0.95rem, 3.6vw);
   font-weight: 700;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.24em;
   white-space: nowrap;
   color: #fff;
   text-shadow: 0 0 10px rgba(0, 229, 255, 0.8);
