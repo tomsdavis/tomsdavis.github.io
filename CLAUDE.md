@@ -4,7 +4,7 @@
 A GitHub Pages site hosting independent progressive web apps (tools/calculators). Each tool is self-contained in its own subdirectory. The home page links to them.
 
 ### Repo structure: monorepo today, possibly per-tool repos later
-The tools (ephemerides, armillarySphere, solfa, churchill, pitchPop) live together for one reason: a single GH Pages deploy. They are otherwise independent — different stacks, different dependencies, different audiences. If any single tool grows external interest (forks, issues, contributors) or the tools stop sharing structural conventions, splitting into per-tool repos deployed as GH Pages project pages is worth revisiting; public URLs (`tomsdavis.github.io/<tool>/`) stay the same under either layout, so the migration is mechanical rather than user-facing. Until then the monorepo wins on simplicity.
+The tools (ephemerides, armillarySphere, solfa, churchill, pitchPop, earvaders) live together for one reason: a single GH Pages deploy. They are otherwise independent — different stacks, different dependencies, different audiences. If any single tool grows external interest (forks, issues, contributors) or the tools stop sharing structural conventions, splitting into per-tool repos deployed as GH Pages project pages is worth revisiting; public URLs (`tomsdavis.github.io/<tool>/`) stay the same under either layout, so the migration is mechanical rather than user-facing. Until then the monorepo wins on simplicity.
 
 ## Tech Stack & Constraints
 - **Vanilla HTML + CSS + JavaScript** is the default — no frameworks, no build tools, no npm
@@ -48,6 +48,15 @@ The tools (ephemerides, armillarySphere, solfa, churchill, pitchPop) live togeth
     tests.js              # node pitchPop/tests.js (pure functions)
     smoke.js              # node pitchPop/smoke.js: headless play-through of every level (stubbed canvas/audio)
     sw.js                 # Network first (same reason as churchill): mixed cached module versions break loading
+  /earvaders/             # Ear-training shooter (relative pitch + melodic memory), vanilla, source = deploy
+    music.js              # Pure: tune generator, harmoniser, vamp chords, pad layout, rules, LEVELS, ENDLESS
+    audio.js              # Web Audio synths + beat-by-beat sequencer (asks onBeat() what to play)
+    game.js               # Canvas scene + wave state machine (enter, call, play, drop), run off the audio clock
+    sprites.js            # Pixel art as text
+    app.js                # Screens, localStorage save, settings
+    tests.js              # node earvaders/tests.js (pure functions, version check)
+    smoke.js              # node earvaders/smoke.js [1-8|9-16|endless]: headless bots play every level
+    sw.js                 # Network first (same reason as churchill)
   /next-tool/             # Future tools follow either pattern
 ```
 
@@ -78,5 +87,6 @@ The tools (ephemerides, armillarySphere, solfa, churchill, pitchPop) live togeth
 - For vanilla tools: bump `CACHE_NAME` in each tool's `sw.js` when shipping changes to cached static assets, so the activate handler evicts the old cache on next load
 - For churchill: bump `CACHE_NAME` in `churchill/sw.js` as for vanilla tools, including after copying in a new `core.wasm`
 - For churchill, the menu shows `churchill/app-version.txt` ("v16 718744c": cache version, commit). A commit cannot hold its own hash, so ship in two commits: (1) the change, with `CACHE_NAME` bumped and `app-version.txt` set to the new version alone (`v17`; `node churchill/tests.js` checks they match); (2) after committing, stamp it: `printf '%s %s\n' v17 "$(git rev-parse --short HEAD)" > churchill/app-version.txt`, commit, then push both. The hash names the commit with the code.
+- For earvaders: same two-commit release as churchill, with `earvaders/sw.js` and `earvaders/app-version.txt` (shown in Settings; `node earvaders/tests.js` checks they match)
 - For pre-built tools (e.g. solfa): rebuild locally before commit (`cd solfa-src && deno task build`); the adapter writes to `../solfa/` and the SW cache key rotates per build automatically
 - `.nojekyll` at the repo root disables GitHub Pages' Jekyll processing — required so paths beginning with `_` (e.g. SvelteKit's `_app/`) are served. Don't remove it.
