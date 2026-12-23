@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Pitch Invaders</title>
+  <meta name="description" content="Alien ships sing a tune. Play it back by ear to blow them up.">
+  <meta name="theme-color" content="#02030f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Pitch Invaders">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <!-- Sized PNGs first: Firefox's Add to Home Screen shows a plain letter
+       when it meets the SVG first (see churchill/index.html). -->
+  <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="icon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="stage"></canvas>
+
+  <!-- In-game HUD -->
+  <div id="hud" class="hidden">
+    <button id="pauseBtn" class="round-btn" aria-label="Pause">&#10074;&#10074;</button>
+    <div id="progress" aria-label="Waves cleared"></div>
+    <div id="waveText" class="wave-text hidden"></div>
+    <div id="shields" class="shield-pips" aria-label="Shields"><i></i><i></i><i></i></div>
+    <div id="score">0</div>
+  </div>
+
+  <!-- Title -->
+  <section id="title" class="screen">
+    <h1 class="logo" aria-label="Pitch Invaders" id="logo"></h1>
+    <p class="tagline">HEAR THE TUNE &middot; FIRE IT BACK</p>
+    <button id="playBtn" class="big-btn">Play</button>
+    <button id="endlessBtn" class="soft-btn">Endless</button>
+    <button id="settingsBtn" class="link-btn">Settings</button>
+  </section>
+
+  <!-- Level map -->
+  <section id="levels" class="screen hidden">
+    <header class="bar">
+      <button class="round-btn" data-go="title" aria-label="Back">&#8592;</button>
+      <h2>Choose a level</h2>
+      <span class="total-stars" id="totalStars"></span>
+    </header>
+    <div id="levelList" class="scroll"></div>
+  </section>
+
+  <!-- Level intro -->
+  <section id="intro" class="screen hidden">
+    <div class="card">
+      <div class="world-name" id="introWorld"></div>
+      <h2 id="introTitle"></h2>
+      <p id="introText"></p>
+      <ul id="introHow" class="how"></ul>
+      <div id="introNotes" class="chips"></div>
+      <p class="hint" id="introHint">Tap a note to hear it.</p>
+      <div class="row">
+        <button id="meetBtn" class="soft-btn">Hear the notes</button>
+        <button id="goBtn" class="big-btn">Go!</button>
+      </div>
+      <button class="link-btn" data-go="levels">Back to levels</button>
+    </div>
+  </section>
+
+  <!-- Pause -->
+  <section id="pause" class="screen dim hidden">
+    <div class="card">
+      <h2>Paused</h2>
+      <button id="resumeBtn" class="big-btn">Resume</button>
+      <button id="restartBtn" class="soft-btn">Restart</button>
+      <button id="quitBtn" class="link-btn">Back to levels</button>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section id="results" class="screen dim hidden">
+    <div class="card" id="resultCard">
+      <h2 id="resultTitle">CLEARED</h2>
+      <div class="stars" id="resultStars"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div>
+      <div class="result-score"><span id="resultScore">0</span> points</div>
+      <div class="result-best" id="resultBest"></div>
+      <div id="songNotes" class="chips small"></div>
+      <button id="songBtn" class="soft-btn">Play the tunes</button>
+      <div class="row">
+        <button id="againBtn" class="soft-btn">Again</button>
+        <button id="nextBtn" class="big-btn">Next</button>
+      </div>
+      <button class="link-btn" data-go="levels">Back to levels</button>
+    </div>
+  </section>
+
+  <!-- Settings -->
+  <section id="settings" class="screen hidden">
+    <div class="card">
+      <h2>Settings</h2>
+      <div class="setting">
+        <span>Note names</span>
+        <div class="toggle" id="labelToggle">
+          <button data-labels="solfa">Do Re Mi</button>
+          <button data-labels="numbers">1 2 3</button>
+        </div>
+      </div>
+      <div class="setting">
+        <label for="musicVol">Music volume</label>
+        <input type="range" id="musicVol" min="0" max="1" step="0.05">
+      </div>
+      <p class="about">Pitch Invaders trains <b>relative pitch</b> and musical memory. Every game is in a new key and opens with its home chord, so listen for how each note sits <i>compared with Do</i>.</p>
+      <button id="resetBtn" class="link-btn danger">Reset progress</button>
+      <button class="big-btn" data-go="title">Done</button>
+      <p class="version">Version <span id="appVersion">?</span></p>
+    </div>
+  </section>
+
+  <!-- Repair -->
+  <section id="bootFail" class="screen" style="display:none">
+    <div class="card">
+      <h2>Didn't start</h2>
+      <p id="bootErr">This can happen just after an update, when old and new files get mixed.</p>
+      <p>Repair clears the app's cached files and reloads. Your stars and scores are kept.</p>
+      <div class="row"><button id="repairBtn" class="big-btn">Repair</button></div>
+      <button class="link-btn" onclick="location.reload()">Reload</button>
+    </div>
+  </section>
+  <script>
+    // If app.js fails to load (an error before it finishes booting, or no
+    // boot within 8 s), offer a repair instead of a dead screen.
+    (() => {
+      const fail = (msg) => {
+        if (window.pitchInvadersBooted) return;
+        if (msg) document.getElementById('bootErr').textContent = msg;
+        document.getElementById('bootFail').style.display = '';
+      };
+      addEventListener('error', (e) => fail(e.message));
+      addEventListener('unhandledrejection', (e) => fail(String(e.reason && e.reason.message || e.reason)));
+      setTimeout(() => fail(), 8000);
+      document.getElementById('repairBtn').onclick = async () => {
+        try {
+          const regs = (await navigator.serviceWorker?.getRegistrations() ?? []).filter((r) => r.scope.includes('/pitchInvaders/'));
+          await Promise.all(regs.map((r) => r.unregister()));
+          await Promise.all((await caches.keys()).filter((k) => k.startsWith('pitchinvaders-')).map((k) => caches.delete(k)));
+        } catch (e) { /* reload anyway */ }
+        location.reload();
+      };
+    })();
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

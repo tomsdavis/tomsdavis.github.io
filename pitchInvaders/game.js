@@ -5,7 +5,7 @@
 
 import {
   clamp, noteLabel, noteColor, chordAtBeat, vampChord, makeTune, bossTune, keyOfTune,
-  padLayout, padAt, multiplierFor, wavePoints, starsFor, missMessage, helpFor, waveSpec, waveCount,
+  padLayout, padAt, multiplierFor, wavePoints, starsFor, missMessage, padHint, waveSpec, waveCount,
 } from './music.js';
 import { createSequencer } from './audio.js';
 import { ALIENS, BOSS, SHIP, pixelsOf } from './sprites.js';
@@ -132,7 +132,8 @@ export function createGame({
     };
   };
 
-  // How far a note rises or falls in the formation: shows the tune's shape.
+  // How far a ship rises or falls once its note has been played back, so the
+// tune's shape is a reward for getting it right and never a clue.
   const liftFor = (deg) => {
     const degs = S.tune.notes.map((n) => n.deg);
     const lo = Math.min(...degs);
@@ -182,7 +183,6 @@ export function createGame({
       if (S.callId !== id) return;
       const a = S.aliens[i];
       a.sing = 1;
-      if (helpFor({ level: S.spec, misses: S.misses }).contour) a.shown = true;
       const p = alienPos(a);
       S.rings.push({ x: p.x, y: p.y, r: p.sz * 0.6, color: a.cracked ? noteColor(a.deg) : CLOAK, t: 0 });
     }));
@@ -810,7 +810,7 @@ export function createGame({
   };
 
   const drawPads = () => {
-    const hint = helpFor({ level: S.spec, misses: S.misses }).pad && S.open && S.idx === S.missIdx ? S.aliens[S.idx].deg : null;
+    const hint = padHint(S.misses) && S.open && S.idx === S.missIdx ? S.aliens[S.idx].deg : null;
     L.pads.forEach((p) => {
       const color = noteColor(p.deg);
       const lit = S.lit[p.deg] || 0;

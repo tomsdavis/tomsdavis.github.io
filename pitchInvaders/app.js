@@ -13,12 +13,13 @@ const canvas = $('stage');
 
 // ---------------- Save data ----------------
 
-const SAVE_KEY = 'earvaders.v1';
+const SAVE_KEY = 'pitchinvaders.v1';
+const OLD_SAVE_KEY = 'earvaders.v1'; // the game's first name
 const DEFAULT_SETTINGS = { labels: 'solfa', music: 0.7 };
 
 const loadSave = () => {
   try {
-    const raw = JSON.parse(localStorage.getItem(SAVE_KEY) || '{}');
+    const raw = JSON.parse(localStorage.getItem(SAVE_KEY) || localStorage.getItem(OLD_SAVE_KEY) || '{}');
     return { progress: raw.progress || {}, settings: { ...DEFAULT_SETTINGS, ...(raw.settings || {}) } };
   } catch (_) {
     return { progress: {}, settings: { ...DEFAULT_SETTINGS } };
@@ -89,13 +90,13 @@ document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click'
 
 // ---------------- Title ----------------
 
-const [ear, vaders] = ['EAR', 'VADERS'].map(wordPath);
-const earScale = 1.5;
-const earH = ear.h * earScale;
-$('logo').innerHTML = `<svg viewBox="0 0 ${vaders.w} ${earH + 1.2 + vaders.h}" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1">
+const [pitch, invaders] = ['PITCH', 'INVADERS'].map(wordPath);
+const pitchScale = 1.45;
+const pitchH = pitch.h * pitchScale;
+$('logo').innerHTML = `<svg viewBox="0 0 ${invaders.w} ${pitchH + 1.2 + invaders.h}" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1">
   <stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#9dffdf"/><stop offset=".55" stop-color="#39ffb0"/><stop offset="1" stop-color="#1f8bff"/>
-</linearGradient></defs><path d="${ear.d}" fill="#ff5fd2" transform="translate(${(vaders.w - ear.w * earScale) / 2} 0) scale(${earScale})"/>
-<path d="${vaders.d}" fill="url(#lg)" transform="translate(0 ${earH + 1.2})"/></svg>`;
+</linearGradient></defs><path d="${pitch.d}" fill="#ff5fd2" transform="translate(${(invaders.w - pitch.w * pitchScale) / 2} 0) scale(${pitchScale})"/>
+<path d="${invaders.d}" fill="url(#lg)" transform="translate(0 ${pitchH + 1.2})"/></svg>`;
 
 $('playBtn').addEventListener('click', () => go('levels'));
 $('endlessBtn').addEventListener('click', () => openIntro('endless'));
@@ -326,8 +327,12 @@ $('resetBtn').addEventListener('click', () => {
 fetch('app-version.txt').then((r) => r.text()).then((v) => { $('appVersion').textContent = appVersionText(v); }).catch(() => {});
 
 go('title');
-window.earvadersBooted = true;
+window.pitchInvadersBooted = true;
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.register('sw.js').catch(() => {});
+  // Clear away what the game left behind under its first name.
+  navigator.serviceWorker.getRegistrations()
+    .then((regs) => regs.filter((r) => r.scope.endsWith('/earvaders/')).forEach((r) => r.unregister())).catch(() => {});
+  caches.keys().then((keys) => keys.filter((k) => k.startsWith('earvaders-')).forEach((k) => caches.delete(k))).catch(() => {});
 }

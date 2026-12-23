@@ -1,9 +1,9 @@
-// Pure-function tests. Run: node earvaders/tests.js, deno run --allow-read
-// earvaders/tests.js, or open tests.html.
+// Pure-function tests. Run: node pitchInvaders/tests.js, deno run --allow-read
+// pitchInvaders/tests.js, or open tests.html.
 import {
   LEVELS, ENDLESS, CHORDS, GROOVES, WORLDS, isDiatonic, noteLabel, midiToFreq, chordHas, mulberry32,
   makeRhythm, makeTune, bossTune, keyOfTune, chordAtBeat, vampChord, padLayout, padAt,
-  multiplierFor, wavePoints, starsFor, missMessage, helpFor, waveSpec, waveCount, isUnlocked, appVersionText,
+  multiplierFor, wavePoints, starsFor, missMessage, padHint, waveSpec, waveCount, isUnlocked, appVersionText,
 } from './music.js';
 
 const groups = [];
@@ -48,6 +48,8 @@ const readText = async (name) => {
   return (await fetch(url)).text();
 };
 const SW = await readText('./sw.js');
+const PAGE = await readText('./index.html');
+const MANIFEST = JSON.parse(await readText('./manifest.json'));
 const APP_VERSION = await readText('./app-version.txt');
 
 // Every wave of every level, plus 40 endless waves.
@@ -180,11 +182,7 @@ describe('Rules', () => {
   });
   test('miss message says which way you were off', () =>
     assertEqual([missMessage(7, 4), missMessage(0, 4)], ['TOO HIGH', 'TOO LOW']));
-  test('help grows with misses', () => {
-    assertEqual(helpFor({ level: {}, misses: 0 }), { contour: false, pad: false });
-    assertEqual(helpFor({ level: {}, misses: 2 }), { contour: true, pad: false });
-    assertEqual(helpFor({ level: { contour: true }, misses: 3 }), { contour: true, pad: true });
-  });
+  test('the pad hint waits for three misses', () => assertEqual([0, 2, 3].map(padHint), [false, false, true]));
 });
 
 describe('Levels', () => {
@@ -217,9 +215,19 @@ describe('Levels', () => {
   test('early pools are diatonic', () => LEVELS.slice(0, 8).forEach((l) => assertTrue(l.pool.every(isDiatonic))));
 });
 
+describe('Icons', () => {
+  // Firefox's Add to Home Screen falls back to a letter when the first icon it
+  // finds is an SVG, so PNGs come first and the manifest holds only PNGs.
+  test('manifest icons are PNG', () => assertTrue(MANIFEST.icons.length > 1 && MANIFEST.icons.every((i) => i.type === 'image/png')));
+  test('page links a sized PNG before the SVG, and a touch icon', () => {
+    assertTrue(PAGE.indexOf('href="icon-192.png"') > 0 && PAGE.indexOf('href="icon-192.png"') < PAGE.indexOf('href="icon.svg"'));
+    assertTrue(/rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180"/.test(PAGE));
+  });
+});
+
 describe('App version', () => {
   test('app-version.txt names the cache version in sw.js', () =>
-    assertEqual(APP_VERSION.trim().split(/\s+/)[0], SW.match(/CACHE_NAME = 'earvaders-(v\d+)'/)[1]));
+    assertEqual(APP_VERSION.trim().split(/\s+/)[0], SW.match(/CACHE_NAME = 'pitchinvaders-(v\d+)'/)[1]));
   test('the commit, when given, is a short hash', () => {
     const hash = APP_VERSION.trim().split(/\s+/)[1];
     assertTrue(hash === undefined || /^[0-9a-f]{7,12}$/.test(hash), `commit ${hash}`);

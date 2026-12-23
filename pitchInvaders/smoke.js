@@ -1,8 +1,8 @@
 // Headless play-through (dev only). Stubs canvas and audio with a fake clock.
 // A perfect player and a clumsy one must clear every level; an idle one must
 // lose. Also checks that the band's chord always holds the hunted note.
-// Run: node earvaders/smoke.js        (everything), or in parallel parts:
-//      node earvaders/smoke.js 1-8 & node earvaders/smoke.js 9-16 & node earvaders/smoke.js endless
+// Run: node pitchInvaders/smoke.js        (everything), or in parallel parts:
+//      node pitchInvaders/smoke.js 1-8 & node pitchInvaders/smoke.js 9-16 & node pitchInvaders/smoke.js endless
 const noop = () => {};
 const ctx2d = new Proxy({}, {
   get: (t, k) => (k in t ? t[k]

@@ -2,7 +2,7 @@
 // one another, so they must all come from the same version: serving cached
 // copies first, or letting the browser's HTTP cache (GitHub Pages allows
 // 10 minutes) answer, can mix old and new files and stop the app loading.
-const CACHE_NAME = 'earvaders-v2';
+const CACHE_NAME = 'pitchinvaders-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -15,7 +15,8 @@ const ASSETS = [
   './app-version.txt',
   './manifest.json',
   './icon.svg',
-  './icon-180.png',
+  './apple-touch-icon.png',
+  './icon-192.png',
   './icon-512.png',
   './icon-maskable-512.png',
 ];
@@ -31,7 +32,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k.startsWith('earvaders-') && k !== CACHE_NAME).map((k) => caches.delete(k))))
+      Promise.all(keys.filter((k) => k.startsWith('pitchinvaders-') && k !== CACHE_NAME).map((k) => caches.delete(k))))
   );
   self.clients.claim();
 });

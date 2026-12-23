@@ -276,8 +276,8 @@ export const starsFor = ({ mistakes, breaches, waves }) =>
 
 export const missMessage = (played, wanted) => (played > wanted ? 'TOO HIGH' : 'TOO LOW');
 
-// How much help this wave gets after repeated misses.
-export const helpFor = ({ level, misses }) => ({ contour: !!level.contour || misses >= 2, pad: misses >= 3 });
+// After three misses on one tune, the pad for the missed note lights up.
+export const padHint = (misses) => misses >= 3;
 
 // ---------------- Levels ----------------
 
@@ -290,13 +290,13 @@ export const WORLDS = ['Low Orbit', 'The Nebula', 'Red Giant', 'Event Horizon'];
 
 // lens: notes in each wave's tune. descent: seconds the ships take to reach
 // you. drop: how far (0..1) a mistake brings them.
-const base = { rhythm: 0, chords: DIA_CHORDS, home: 'I', focus: [], start: null, contour: false, boss: false };
+const base = { rhythm: 0, chords: DIA_CHORDS, home: 'I', focus: [], start: null, boss: false };
 export const LEVELS = [
-  { title: 'First Contact', world: 0, pool: [0, 7], lens: [2, 2, 3, 3, 3], tempo: 92, descent: 50, drop: 0.2, start: 0, contour: true,
+  { title: 'First Contact', world: 0, pool: [0, 7], lens: [2, 2, 3, 3, 3], tempo: 92, descent: 50, drop: 0.2, start: 0,
     text: 'Two notes: Do is home, Sol is high. Hear the tune, then play it back.' },
-  { title: 'Three Tones', world: 0, pool: [0, 4, 7], lens: [2, 3, 3, 3, 4], tempo: 94, descent: 48, drop: 0.2, start: 0, contour: true, focus: [4],
+  { title: 'Three Tones', world: 0, pool: [0, 4, 7], lens: [2, 3, 3, 3, 4], tempo: 94, descent: 48, drop: 0.2, start: 0, focus: [4],
     text: 'Mi joins in, between Do and Sol. Together they make the home chord.' },
-  { title: 'Step by Step', world: 0, pool: [0, 2, 4], lens: [3, 3, 3, 4, 4], tempo: 96, descent: 46, drop: 0.2, start: 0, contour: true,
+  { title: 'Step by Step', world: 0, pool: [0, 2, 4], lens: [3, 3, 3, 4, 4], tempo: 96, descent: 46, drop: 0.2, start: 0,
     text: 'Close neighbours: Do Re Mi. Is it a step or a skip?' },
   { title: 'Mothership', world: 0, pool: [0, 2, 4, 7], lens: [2, 3, 4, 5], tempo: 98, descent: 46, drop: 0.2, start: 0, boss: true,
     text: 'Her tune grows by one note every time you beat it. Remember it all!' },
@@ -331,7 +331,7 @@ export const LEVELS = [
 
 // Endless: the tune gets longer and the note pool wider as waves go by.
 const STAGES = [
-  { pool: [0, 4, 7], start: 0, contour: true },
+  { pool: [0, 4, 7], start: 0 },
   { pool: [0, 2, 4, 7], start: 0 },
   { pool: [0, 2, 4, 7, 9], rhythm: 1 },
   { pool: [0, 2, 4, 5, 7, 9], rhythm: 1 },
@@ -341,7 +341,7 @@ const STAGES = [
   { pool: [...SCALE, 6, 10, 12], rhythm: 2, chords: CHROMA_CHORDS },
   { pool: [...CHROMA, 12], rhythm: 2, chords: CHROMA_CHORDS },
 ];
-export const ENDLESS = { ...base, title: 'Endless', world: 0, pool: STAGES[0].pool, tempo: 104, endless: true, contour: true,
+export const ENDLESS = { ...base, title: 'Endless', world: 0, pool: STAGES[0].pool, tempo: 104, endless: true,
   text: 'The tunes grow and new notes join until your shields run out.' };
 
 const endlessSpec = (i) => ({
