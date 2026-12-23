@@ -159,9 +159,9 @@
       setTimeout(() => fail(), 8000);
       document.getElementById('repairBtn').onclick = async () => {
         try {
-          const regs = await navigator.serviceWorker?.getRegistrations() ?? [];
+          const regs = (await navigator.serviceWorker?.getRegistrations() ?? []).filter((r) => r.scope.endsWith('/churchill/'));
           await Promise.all(regs.map((r) => r.unregister()));
-          await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+          await Promise.all((await caches.keys()).filter((k) => k.startsWith('churchill-')).map((k) => caches.delete(k)));
         } catch (e) { /* reload anyway */ }
         location.reload();
       };
