@@ -70,7 +70,7 @@ tools/
   build-constellations.ts   # Stellarium / IAU → JSON (§6.2)
 public/
   manifest.webmanifest
-  icons/                    # 192/512/maskable-512/apple-touch-180 PNGs
+  icons/                    # icon.svg (source) + app-192/512/maskable-512, touch-icon-180 PNGs
   bsc5.bin                  # (pass 3)
   bsc5-names.json           # (pass 3)
   constellation-{lines,boundaries}.json  # (pass 5)

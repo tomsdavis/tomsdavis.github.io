@@ -1,17 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#1a1a2e"/>
-  <g fill="none" stroke="#c0c0ff" stroke-width="6">
-    <circle cx="256" cy="256" r="200"/>
-    <ellipse cx="256" cy="256" rx="200" ry="80" transform="rotate(-23 256 256)"/>
-    <line x1="56" y1="256" x2="456" y2="256"/>
-  </g>
-  <circle cx="256" cy="256" r="70" fill="#3a5a8e" stroke="#7090c8" stroke-width="3"/>
-  <g fill="#fff8e0">
-    <circle cx="120" cy="140" r="3"/>
-    <circle cx="380" cy="170" r="4"/>
-    <circle cx="410" cy="350" r="3"/>
-    <circle cx="100" cy="380" r="3"/>
-    <circle cx="180" cy="420" r="2"/>
-    <circle cx="350" cy="100" r="2"/>
+  <!-- Source for the PNG icons: Earth on its tilted axis inside equator, ecliptic and meridian rings. -->
+  <defs>
+    <radialGradient id="sky" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#2c2c66"/><stop offset="1" stop-color="#0c0c20"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".5" stop-color="#e0a030"/><stop offset="1" stop-color="#ffdf8c"/></linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6e6ff"/><stop offset=".5" stop-color="#8f8fdc"/><stop offset="1" stop-color="#c9c9ff"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#bff0ff"/><stop offset=".5" stop-color="#4aa8e8"/><stop offset="1" stop-color="#a5e4ff"/></linearGradient>
+    <radialGradient id="sea" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#6cc4ff"/><stop offset=".55" stop-color="#2468b8"/><stop offset="1" stop-color="#0a1f4c"/></radialGradient>
+    <radialGradient id="shade" cx=".32" cy=".28" r=".85"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>
+    <clipPath id="disc"><circle r="92"/></clipPath>
+  </defs>
+  <rect width="512" height="512" fill="url(#sky)"/>
+  <circle cx="135" cy="317" r="2.2" fill="#fff" fill-opacity="0.6"/><circle cx="482" cy="323" r="3.8" fill="#fff" fill-opacity="0.9"/><circle cx="311" cy="47" r="1.6" fill="#fff" fill-opacity="0.6"/><circle cx="146" cy="296" r="2.2" fill="#fff" fill-opacity="0.4"/><circle cx="381" cy="254" r="3.8" fill="#fff" fill-opacity="0.6"/><circle cx="341" cy="454" r="2.2" fill="#fff" fill-opacity="0.4"/><circle cx="339" cy="91" r="3.8" fill="#fff" fill-opacity="0.9"/><circle cx="21" cy="357" r="1.6" fill="#fff" fill-opacity="0.4"/><circle cx="402" cy="316" r="1.6" fill="#fff" fill-opacity="0.6"/><circle cx="413" cy="29" r="3" fill="#fff" fill-opacity="0.6"/><circle cx="318" cy="382" r="3.8" fill="#fff" fill-opacity="0.9"/><circle cx="417" cy="485" r="3.8" fill="#fff" fill-opacity="0.6"/><circle cx="386" cy="424" r="3.8" fill="#fff" fill-opacity="0.4"/><circle cx="463" cy="201" r="1.6" fill="#fff" fill-opacity="0.4"/><circle cx="83" cy="267" r="2.2" fill="#fff" fill-opacity="0.6"/><circle cx="358" cy="237" r="3" fill="#fff" fill-opacity="0.6"/><circle cx="273" cy="440" r="3.8" fill="#fff" fill-opacity="0.9"/><circle cx="313" cy="132" r="3" fill="#fff" fill-opacity="0.9"/><circle cx="482" cy="489" r="1.6" fill="#fff" fill-opacity="0.6"/><circle cx="324" cy="357" r="2.2" fill="#fff" fill-opacity="0.9"/><circle cx="454" cy="181" r="1.6" fill="#fff" fill-opacity="0.9"/><circle cx="349" cy="122" r="3" fill="#fff" fill-opacity="0.6"/><circle cx="77" cy="46" r="3.8" fill="#fff" fill-opacity="0.9"/><circle cx="261" cy="59" r="3" fill="#fff" fill-opacity="0.4"/><circle cx="224" cy="473" r="2.2" fill="#fff" fill-opacity="0.4"/><circle cx="407" cy="226" r="1.6" fill="#fff" fill-opacity="0.4"/><circle cx="403" cy="37" r="3.8" fill="#fff" fill-opacity="0.9"/><circle cx="296" cy="465" r="3" fill="#fff" fill-opacity="0.9"/><circle cx="134" cy="32" r="3" fill="#fff" fill-opacity="0.4"/><circle cx="53" cy="69" r="1.6" fill="#fff" fill-opacity="0.4"/>
+  <g transform="translate(256 256)" fill="none" stroke-linecap="butt">
+    <g transform="rotate(23)"><path d="M0 -236V236" stroke="#c9c9ff" stroke-width="9" stroke-linecap="round"/></g>
+    <g transform="rotate(-23)"><path d="M-196 0A196 58 0 0 1 196 0" stroke="url(#blue)" stroke-width="15" stroke-opacity=".55"/></g><g transform="rotate(16)"><path d="M-196 0A196 92 0 0 1 196 0" stroke="url(#gold)" stroke-width="19" stroke-opacity=".55"/></g>
+    <circle r="92" fill="url(#sea)"/>
+    <g clip-path="url(#disc)" fill="#6fcf7c" transform="rotate(10)">
+      <path d="M-70 -62C-48 -84 -14 -80 -10 -62C-8 -46 -30 -44 -34 -28C-38 -14 -54 -22 -64 -34Z"/>
+      <path d="M-38 -10C-18 -16 0 0 -8 20C-14 38 -20 62 -30 64C-40 50 -34 32 -44 18C-50 6 -48 -6 -38 -10Z"/>
+      <path d="M18 -70C44 -84 84 -58 90 -30C78 -16 66 -30 54 -22C62 0 54 34 40 42C28 32 32 10 20 0C6 -10 8 -30 20 -36C10 -48 8 -62 18 -70Z"/>
+    </g>
+    <circle r="92" fill="url(#shade)"/>
+    <g transform="rotate(-23)"><path d="M-196 0A196 58 0 0 0 196 0" stroke="url(#blue)" stroke-width="15" /></g><g transform="rotate(16)"><path d="M-196 0A196 92 0 0 0 196 0" stroke="url(#gold)" stroke-width="19" /></g>
+    <circle r="205" stroke="url(#brass)" stroke-width="17"/>
+    <g transform="rotate(23)" fill="#fff"><circle cy="-236" r="11"/><circle cy="236" r="11"/></g>
   </g>
 </svg>
