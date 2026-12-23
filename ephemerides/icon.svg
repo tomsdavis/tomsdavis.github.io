@@ -1,10 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
-  <rect width="192" height="192" rx="24" fill="#1a1a2e"/>
-  <g transform="translate(96,96)">
-    <!-- 8-pointed star -->
-    <polygon points="0,-60 12,-18 54,-36 22,-4 60,20 16,18 0,60 -16,18 -60,20 -22,-4 -54,-36 -12,-18"
-             fill="#c0c0ff" opacity="0.9"/>
-    <!-- Center dot -->
-    <circle r="6" fill="#e0e0ff"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Source for the PNG icons: a star over the planets' path and a graduated horizon. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0d24"/><stop offset=".55" stop-color="#26265c"/><stop offset=".85" stop-color="#6a4a8c"/></linearGradient>
+    <radialGradient id="halo"><stop offset="0" stop-color="#c0c0ff" stop-opacity=".75"/><stop offset="1" stop-color="#c0c0ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="core"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#c0c0ff"/></radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#sky)"/>
+  <circle cx="51" cy="288" r="1.6" fill="#fff" fill-opacity="0.6"/><circle cx="479" cy="273" r="2.2" fill="#fff" fill-opacity="0.4"/><circle cx="58" cy="236" r="3.8" fill="#fff" fill-opacity="0.4"/><circle cx="137" cy="60" r="3.8" fill="#fff" fill-opacity="0.4"/><circle cx="437" cy="303" r="1.6" fill="#fff" fill-opacity="0.4"/><circle cx="336" cy="312" r="1.6" fill="#fff" fill-opacity="0.9"/><circle cx="39" cy="127" r="1.6" fill="#fff" fill-opacity="0.9"/><circle cx="453" cy="82" r="3" fill="#fff" fill-opacity="0.6"/><circle cx="87" cy="290" r="1.6" fill="#fff" fill-opacity="0.9"/><circle cx="171" cy="300" r="2.2" fill="#fff" fill-opacity="0.4"/><circle cx="311" cy="306" r="2.2" fill="#fff" fill-opacity="0.6"/><circle cx="63" cy="294" r="1.6" fill="#fff" fill-opacity="0.9"/><circle cx="44" cy="330" r="2.2" fill="#fff" fill-opacity="0.6"/><circle cx="362" cy="286" r="3.8" fill="#fff" fill-opacity="0.6"/><circle cx="252" cy="313" r="3.8" fill="#fff" fill-opacity="0.6"/><circle cx="420" cy="106" r="2.2" fill="#fff" fill-opacity="0.4"/><circle cx="462" cy="189" r="3.8" fill="#fff" fill-opacity="0.6"/><circle cx="74" cy="276" r="3.8" fill="#fff" fill-opacity="0.4"/><circle cx="401" cy="189" r="2.2" fill="#fff" fill-opacity="0.6"/><circle cx="356" cy="53" r="3" fill="#fff" fill-opacity="0.6"/><circle cx="318" cy="268" r="3.8" fill="#fff" fill-opacity="0.4"/><circle cx="444" cy="61" r="3" fill="#fff" fill-opacity="0.6"/><circle cx="370" cy="47" r="1.6" fill="#fff" fill-opacity="0.9"/><circle cx="345" cy="309" r="3.8" fill="#fff" fill-opacity="0.6"/><circle cx="380" cy="211" r="3" fill="#fff" fill-opacity="0.4"/><circle cx="495" cy="250" r="3" fill="#fff" fill-opacity="0.4"/>
+  <circle cx="256" cy="150" r="190" fill="url(#halo)"/>
+  <circle cx="256" cy="560" r="340" fill="none" stroke="#c0c0ff" stroke-opacity=".55" stroke-width="4" stroke-dasharray="4 13" stroke-linecap="round"/>
+  <circle cx="24.1" cy="311.3" r="17" fill="#ffb05c"/><circle cx="123.2" cy="247.0" r="11" fill="#ff6b5e"/><circle cx="388.8" cy="247.0" r="24" fill="#ffe08a"/><circle cx="483.5" cy="307.3" r="13" fill="#8fd3ff"/>
+  <path d="M-24 -1C-60 14 -42 13 0 11C42 9 60 -8 24 -5" transform="translate(388.8 247.0) rotate(-20)" fill="none" stroke="#ffe08a" stroke-width="5" stroke-linecap="round"/>
+  <polygon points="256.0,28.0 265.6,126.9 297.0,109.0 279.1,140.4 378.0,150.0 279.1,159.6 297.0,191.0 265.6,173.1 256.0,272.0 246.4,173.1 215.0,191.0 232.9,159.6 134.0,150.0 232.9,140.4 215.0,109.0 246.4,126.9" fill="url(#core)"/>
+  <circle cx="256" cy="860" r="460" fill="#12122a"/>
+  <circle cx="256" cy="860" r="460" fill="none" stroke="#c0c0ff" stroke-width="5"/>
+  <path d="M481.0 470.3L466.0 496.3M460.3 459.0L453.0 473.3M439.0 448.9L432.5 463.5M417.3 439.9L411.5 454.8M395.1 432.0L390.1 447.2M372.5 425.3L364.7 454.3M349.6 419.8L346.2 435.5M326.4 415.5L323.9 431.3M303.0 412.5L301.4 428.4M279.6 410.6L278.7 426.6M256.0 410.0L256.0 440.0M232.4 410.6L233.3 426.6M209.0 412.5L210.6 428.4M185.6 415.5L188.1 431.3M162.4 419.8L165.8 435.5M139.5 425.3L147.3 454.3M116.9 432.0L121.9 447.2M94.7 439.9L100.5 454.8M73.0 448.9L79.5 463.5M51.7 459.0L59.0 473.3M31.0 470.3L46.0 496.3" stroke="#c0c0ff" stroke-width="5" stroke-linecap="round"/>
 </svg>
